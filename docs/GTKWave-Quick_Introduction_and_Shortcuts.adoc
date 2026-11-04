@@ -18,7 +18,7 @@ start get the ready to use 32-bit or 64-bit version:
 Win32 https://altushost-swe.dl.sourceforge.net/project/gtkwave/gtkwave-3.3.100-bin-win32/gtkwave-3.3.100-bin-win32.zip?viasf=1[gtkwave-3.3.100-bin-win32.zip]
 Win64 https://altushost-swe.dl.sourceforge.net/project/gtkwave/gtkwave-3.3.100-bin-win32/gtkwave-3.3.100-bin-win32.zip?viasf=1[gtkwave-3.3.100-bin-win64.zip]
 Copy the *gtkwave* folder contained in the zip file to your computer - 
-e.g. to `c:\gtkwave` or `c:\RTEdbg\UTIL\gtkwave`.
+e.g. to `c:\gtkwave`.
 
 *Setting Default File Associations for GTKWave:* To configure Windows to
 automatically open .vcd and .gtkw files using gtkwave.exe, you can use

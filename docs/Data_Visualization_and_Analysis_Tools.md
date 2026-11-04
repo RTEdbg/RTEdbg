@@ -1,0 +1,130 @@
+# Data Visualization and Analysis Tools
+
+The **RTEdbg** toolkit does not include a dedicated graphical log viewer or data visualization application. Instead, **RTEmsg** can decode captured data and generate output files in human-readable or machine-readable formats. When logging runs for a long time, the resulting files can become very large, so choosing an appropriate viewer is important.
+
+The following tools have been identified as useful for inspecting, searching, plotting, analyzing logged data timing, etc. Many are free or open source, but **licenses and commercial-use conditions vary**; check the terms for each tool. Contributions for additional tools, including standalone applications and IDE extensions, are welcome.
+
+**Choose a tool based on the output format:** use a text/log viewer for readable messages, a CSV viewer or plotting tool for tabular or time-series data, a VCD viewer for waveform data, and a trace analyzer for a trace format it supports. Binary data captured by RTEdbg must first be decoded or converted into a format the selected tool understands.
+
+## Plain-Text Log File Display and Analysis
+
+| Tool | Description |
+| --- | --- |
+| [Notepad++](https://notepad-plus-plus.org/) | Fast text editor with multi-file search, automatic file reloading, and optional live monitoring. |
+| [Klogg](https://github.com/variar/klogg) | Fast search and navigation in large log files, including regular-expression matching. |
+| [fLogViewer](https://www.flogviewer.com/) | Log-file viewer with filtering and highlighting. |
+| [LogExpert](https://github.com/LogExperts/LogExpert) | Windows log viewer with live updates, filtering, and search. |
+| [Eclipse LogViewer](https://marketplace.eclipse.org/content/logviewer) | Eclipse plug-in for following log files and console output, with configurable coloring. Check its compatibility with your Eclipse version. |
+
+## CSV Viewing and Analysis
+
+| Tool | Description |
+| --- | --- |
+| [LibreOffice Calc](https://www.libreoffice.org/) | Spreadsheet application for CSV inspection, calculations, and charts. |
+| Microsoft Excel | Spreadsheet application for CSV inspection, analysis, and charts. |
+| [Flow CSV Viewer](https://www.waveworks.dk/flow/downloads.html) | Lightweight Windows viewer for CSV time-series files, with quick opening and useful grouping and navigation features. |
+| [CSViewer](https://csviewer.com/) | Fast viewer for large delimited files with filtering and basic analysis. |
+| [Kst](https://kst-plot.kde.org/) | Plotting and analysis of large datasets, with live-data support and scripting options. |
+| [Gnuplot](https://sourceforge.net/projects/gnuplot/) | Command-line and script-driven plotting utility for 2D and 3D data. |
+| [PlotJuggler](https://github.com/PlotJuggler/PlotJuggler) | Interactive time-series visualization and analysis. |
+| [LabPlot](https://labplot.org/) | Open-source data visualization, plotting, and analysis. |
+| [MATLAB](https://www.mathworks.com/products/matlab.html) / [Simulink](https://www.mathworks.com/products/simulink.html) | Commercial numerical computing, data analysis, plotting, simulation, and model-based design tools. |
+| [SciDAVis](https://scidavis.sourceforge.net/) | Free scientific data analysis and visualization application. |
+| [Free and Open Source Plotting Tools](https://itsfoss.com/open-source-plotting-apps/) | An external overview of plotting applications for mathematical and statistical data. |
+
+## VCD Waveform Viewers
+
+The tools below can display waveform traces, including **VCD (Value Change Dump)** data, when a compatible file has been generated.
+
+| Tool | Description |
+| --- | --- |
+| [GTKWave](https://gtkwave.github.io/gtkwave/index.html) | Waveform viewer supporting VCD and other digital simulation formats, including some analog data. |
+| [Surfer](https://surfer-project.org/) | Extensible waveform viewer with native and web-based versions. |
+| [VaporView](https://marketplace.visualstudio.com/items?itemName=lramseyer.vaporview) | Visual Studio Code extension for viewing waveform files, including VCD. |
+
+## Other Trace Tools
+
+| Tool | Description |
+| --- | --- |
+| [Babeltrace 2](https://github.com/efficios/babeltrace) | Open-source framework and command-line tools for trace reading, transformation, and conversion, including Common Trace Format (CTF). |
+| [Eclipse Trace Compass](https://eclipse.dev/tracecompass/) | Event and trace analysis application supporting multiple formats and graphical views of system behavior. Among its formats is **Best Trace Format (BTF)**, which may be a relatively simple option for exporting appropriate RTEmsg event data. |
+
+## Tips for Using Selected Tools
+
+Use **UTF-8** text encoding whenever practical so international characters are represented consistently. For CSV files, also ensure the delimiter, decimal separator, and timestamp format are interpreted correctly by the viewer.
+
+### Notepad++
+
+[Notepad++](https://notepad-plus-plus.org/) is useful for reading large text logs generated by RTEmsg. It supports searching across several open files and can monitor files that another process updates.
+
+#### Reopen files from the previous session
+
+1. Open **Settings > Preferences > Backup**.
+2. Enable **Remember the current session for next launch** if you want to restore previously open files when Notepad++ starts.
+
+#### Automatically reload modified files
+
+1. Open **Settings > Preferences > MISC > File Status Auto-Detection**.
+2. Enable file-status detection (for the current file or all open files, as required).
+3. Select **Update silently** to reload changed files without a confirmation dialog.
+4. Optionally select **Scroll to the last line after update** to follow newly appended messages.
+
+For continuous monitoring, Notepad++ also provides **Monitoring (tail -f)**. See its [user manual](https://github.com/notepad-plus-plus/npp-usermanual/blob/master/content/docs/views.md).
+
+#### Run a batch file to transfer and decode data
+
+You can assign a shortcut to a batch file that transfers data from a running target, decodes it with RTEmsg, and reopens or refreshes the generated logs:
+
+1. Press **F5** or select **Run > Run**.
+2. Enter the batch file path, or browse to the file.
+3. Select **Save**, give the command a name, and assign a shortcut key.
+
+For transfer and decoding examples, see the [RTEdbg demo projects](https://github.com/RTEdbg/RTEdbg#demo-projects), particularly their test folders where available.
+
+A batch file launched from an editor may start in an unexpected working directory. If it needs to use paths relative to its own location, place this near the beginning of the `.bat` file:
+
+```bat
+cd /d "%~dp0"
+```
+
+A transfer script can also temporarily disable logging by setting the appropriate filter to zero, transfer and decode the captured data, and then restore logging, **provided the project supports those operations**.
+
+#### Find a message across open files
+
+Messages may be identified as `Nxxxxx`, where `xxxxx` is the message number. Searching for the complete identifier helps avoid false matches from ordinary numeric values.
+
+1. Press **Ctrl+F**.
+2. Enter the message identifier, such as `N00123`.
+3. Select **Find All in All Opened Documents**.
+
+Additional resources:
+
+- [NppLogGazer](https://github.com/nex3z/NppLogGazer) — Notepad++ plug-in with search and keyword-tracking features for log analysis.
+- [Turn Notepad++ into a log file analyzer](https://darekkay.com/blog/turn-notepad-into-a-log-file-analyzer/) — article on configuring a custom language in Notepad++ (the site could not be independently checked during this review).
+
+### Viewing and Analyzing CSV Files
+
+LibreOffice Calc and Microsoft Excel are useful for detailed CSV analysis, but dedicated tools may be faster for quickly visualizing large or continuously updated files.
+
+#### Kst
+
+[Kst](https://kst-plot.kde.org/) can plot large datasets, including streaming data, and provides built-in analysis functions. It supports interactive plot manipulation, a command-line interface, and Python bindings. Plots can be exported for use in reports.
+
+#### Flow CSV Viewer
+
+[Flow CSV Viewer](https://www.waveworks.dk/flow/downloads.html) displays CSV data with relatively little initial configuration. It is especially convenient when the files have a manageable number of columns.
+
+- Check **File > Preferences** for CSV import settings and session-restoration options.
+- See **Help > Keyboard Shortcuts** and **Help > Mouse Operations** for grouping, reordering, and navigation features. Menu names may vary by version.
+- The viewer is distributed through the **Microsoft Store**. If you want batch-generated CSV files to open automatically, associating `.csv` files with the viewer may be more convenient than trying to launch it directly from a script.
+- If a CSV file is still being read by the viewer, a decoding process attempting to overwrite it may encounter a file-sharing error. Close the file or retry the operation after the viewer releases it.
+
+#### LibreOffice Calc
+
+To open a CSV file in read-only mode from a Windows batch file, use:
+
+```bat
+"%ProgramFiles%\LibreOffice\program\scalc.exe" --view "file.csv"
+```
+
+The path assumes the usual LibreOffice installation location; adjust it if necessary. The `--view` option requests read-only viewing. If you open a CSV file for editing, it may remain locked against rewriting by RTEmsg, depending on the environment. After an external change, manually reload the document in Calc if the updated contents are not shown.
